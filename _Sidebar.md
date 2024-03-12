@@ -1,3 +1,5 @@
 * [Machines and stations](hardware)
 * [Configuration](configuration)
 * [Queries](queries)
+  * [Operational](queries#operational_queries)
+  * [Web interface](queries#web_interface)
