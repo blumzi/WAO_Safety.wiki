@@ -50,3 +50,8 @@ The response includes a list of reasons as to why it is currently not safe, in t
 
 # Web interface
 The URL ``http://10.23.1.25:8001/docs`` provides an OpenAPI interface to the service.
+
+# Graphs
+The ``last-safety-daemon`` service inserts the data gathered from the various stations into a ``postgress`` database on **last0**.
+
+Our [_**Grafana**_](http://10.23.1.25:3000/d/dk8DxsWVz/neot-smadar-weather) pages get their information by querying the database and producing those fabulous graphs.
