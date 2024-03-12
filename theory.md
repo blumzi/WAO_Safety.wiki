@@ -13,6 +13,26 @@ There is one and only-one point of access to the safety information at the **WAO
 * The ``station``'s configuration section declares all the ``datum``s (data points) that it provides.
 * If the ``station``'s ``fetcher()`` method succeeds and there is a ``saver()`` method, it will be called to save the reading (usually to the database)
 
+Let's look at one station, the VantagePro2 by Davis Instruments, through its configuration:
+```toml
+[stations.davis]
+     datums = [
+        "barometer", "inside_temperature", "inside_humidity",
+        "outside_temperature", "wind_speed", "wind_direction",
+        "outside_humidity", "rain_rate", "uv", "solar_radiation"
+    ]
+    serial = "/dev/ttyUSB0"
+    baud = 19200
+    timeout = 5
+    interval = 60
+    enabled = true
+```
+
+* The station's ``fetcher()`` thread will contact the station via the ``/dev/ttyUSB0`` serial port, at ``19200`` baud rate, every ``60`` seconds.
+* A ``read`` timeout of 5 seconds will be enforced, i.e. if the station does not answer within 5 seconds the ``fetch`` will fail.
+* The station will remember the last **_N_** readings, where **_N_** is the maximal number of readings required for any of the sensors that use the station as their ``source``
+* **_NOTE_**: If any of the station's datums is faulty (e.g. the wind vane gets broken) we can simply delete the related datums (i.e ``wind_speed`` and ``wind_direction`` from the ``datums`` list.  If any sensor uses ``davis:wind_speed`` or ``davis:wind_direction`` as its ``source``, it will get automatically disabled
+
 ## Sensors
 ``Sensors`` (either global or project-specific) are defined in the configuration file
 * In order for the current conditions to be considered ``safe``, **ALL** the enabled sensors **MUST** be safe.
