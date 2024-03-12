@@ -72,7 +72,7 @@ The wind picks up and stays above 40 km/h for a while.  A few readings will be `
 In order for the sensor to become ``safe`` again:
 * 5 consecutive readings need to be ``safe`` to start the settling period
 * At least 15 minutes need to pass during which the wind stays below 40 km/h.  If at most one reading is above that, the sensor will become ``unsafe`` and the whole cycle will be reinitiated.
-* To summarize, the sensor will only return to ``safe`` after a period of ``2.5 + 15 = 17.5`` minutes of ``safe`` readings.
+* To summarize, the sensor will only return to ``safe`` after a period of ``2.5 + 15 = 17.5`` minutes of consecutive ``safe`` readings.
 
 # When are decisions made
 
