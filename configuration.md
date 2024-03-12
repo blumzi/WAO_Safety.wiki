@@ -5,7 +5,7 @@ The ``last-safety-daemon`` service is configured by the ``~ocs/python/WAO_Safety
 
 The file is maintained via ``git``, so everytime we modify it we can keep a history of the changes.
 
-As the file is a ``.toml`` file (a rigurous format based on the veteran Windows `.ini`` format), it is editable with any text editor.
+As the file is a ``.toml`` file (a rigurous format based on the veteran Windows ``.ini`` format), it is editable with any text editor.
 Please keep it clean and (if possible) adequately commented.
 
 In order to make the service aware of any changes to the configuration it needs to be [restarted](software#restart).
@@ -13,9 +13,9 @@ In order to make the service aware of any changes to the configuration it needs 
 
 ## The current configuration
 
-We can ask the service itself to dump the configuration _as-currently-in-use_ by querying ``http://10.23.1.25:8001/docs``.
+We can ask the ``last-safety-daemon`` service itself to dump the configuration _as-currently-in-use_ by querying ``http://10.23.1.25:8001/docs``.
 
-We may get something like:
+We may get something like (_be brave, you asked for it_ ...):
 
 
 ```javascript
