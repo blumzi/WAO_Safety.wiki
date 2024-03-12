@@ -1,5 +1,5 @@
 * [Machines and stations](hardware)
 * [Configuration](configuration)
 * [Queries](queries)
-  * [Operational](queries#operational_queries)
-  * [Web interface](queries#web_interface)
+  * [Operational](queries#operational-queries)
+  * [Web interface](queries#web_interface)https://github.com/blumzi/WAO_WeatherSafety/wiki/queries#web-interface)
