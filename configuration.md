@@ -1,6 +1,21 @@
 # Configuration
 
-Please find below the response to querying ``http://10.23.1.25:8001/docs``.
+## The configuration file
+The ``last-safety-daemon`` service is configured by the ``~ocs/python/WAO_Safety/config/safety.toml`` [TOML](https://toml.io/en/) file.
+
+The file is maintained via ``git``, so everytime we modify it we can keep a history of the changes.
+
+As the file is a ``.toml`` file (a rigurous format based on the veteran Windows `.ini`` format), it is editable with any text editor.
+Please keep it clean and (if possible) adequately commented.
+
+In order to make the service aware of any changes to the configuration it needs to be [restarted](software#restart).
+
+
+## The current configuration
+
+We can ask the service itself to dump the configuration _as-currently-in-use_ by querying ``http://10.23.1.25:8001/docs``.
+
+We may get something like:
 
 
 ```javascript
