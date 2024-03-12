@@ -1,3 +1,3 @@
 * [Machines and stations](hardware)
 * [Configuration](configuration)
-* [Queries](quries)
+* [Queries](queries)
