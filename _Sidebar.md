@@ -2,4 +2,4 @@
 * [Configuration](configuration)
 * [Queries](queries)
   * [Operational](queries#operational-queries)
-  * [Web interface](queries#web_interface)https://github.com/blumzi/WAO_WeatherSafety/wiki/queries#web-interface)
+  * [Web interface](queries#web-interface)
