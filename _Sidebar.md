@@ -1,3 +1,4 @@
+* [Home](https://github.com/blumzi/WAO_Safety/wiki)
 * [Machines and stations](hardware)
 * [Configuration](configuration)
 * [Queries](queries)
