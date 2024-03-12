@@ -76,4 +76,8 @@ In order for the sensor to become ``safe`` again:
 
 # When are decisions made
 
-* Each ``sensor``'s safety value is calcullated whenever an API query that involves the ``sensor`` is received
+The ``is_safe`` value is calcullated upon request, i.e. when an API request is made either to the global or the project-specific URL
+
+* Each ``sensor``'s safety value is calcullated according to its defined number of readings, safety range and settling period
+* A collective ``is_safe`` value is calcullated by logically ``AND``-ing all the sensors
+* The collective ``is_safe`` value is returned, including (in case it is not safe) the list of reasons why.
