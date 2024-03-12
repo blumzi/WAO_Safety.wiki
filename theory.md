@@ -29,7 +29,7 @@ Let's look at one station, the VantagePro2 by Davis Instruments, through its con
 ```
 
 * The station's ``fetcher()`` thread will contact the station via the ``/dev/ttyUSB0`` serial port, at ``19200`` baud rate, every ``60`` seconds.
-* A ``read`` timeout of 5 seconds will be enforced, i.e. if the station does not answer within 5 seconds the ``fetch`` will fail.
+* A ``read`` timeout of ``5`` seconds will be enforced, i.e. if the station does not answer within ``5`` seconds the ``fetch`` will fail.
 * The station will remember the last **_N_** readings, where **_N_** is the maximal number of readings required for any of the sensors that use the station as their ``source``
 * **_NOTE_**: If any of the station's datums is faulty (e.g. the wind vane gets broken) we can simply delete the related datums (i.e ``wind_speed`` and ``wind_direction`` from the ``datums`` list.  If any sensor uses ``davis:wind_speed`` or ``davis:wind_direction`` as its ``source``, it will get automatically disabled
 
@@ -61,11 +61,11 @@ As an example, let's sa we have a ``wind-speed`` sensor with the configuration:
 
 The sensor:
 * Is enabled
-* Requires 5 readings to decide if it is safe
-* Has a minimal value of 0 (by default) and a maximal value of 40 (by configuration)
+* Requires ``5`` readings to decide if it is safe
+* Has a minimal value of ``0`` (by default) and a maximal value of ``40`` (by configuration)
 * It gets the data from the ``wind_speed`` datum ``davis`` weather station
-* It has a settling period of 800 seconds (15 minutes).
-* A reading is taken from the station every 30 seconds (from the ``davis`` station configuration)
+* It has a settling period of ``800`` seconds (15 minutes).
+* A reading is taken from the station every ``30`` seconds (from the ``davis`` station configuration)
 
 Let's assume the sensor has been safe for a while, i.e. all the latest 5 readings were less than 40 km/h.<br>
 The wind picks up and stays above 40 km/h for a while.  A few readings will be ``unsafe`` so the sensor will be ``unsafe``<br>
