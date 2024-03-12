@@ -47,7 +47,7 @@ If a sensor has a ``settling`` value (in seconds) then:
 
 During the settling period the ``sensor`` will stay ``unsafe``.  It will return to ``safe`` **ONLY** after a whole stretch of ``settling`` time will pass without **ANY** ``unsafe`` readings.
 
-This mechanism provides a _non-jitter_ behavior for safety decisions.
+This mechanism provides an _anti-jitter_ feature for safety decisions.
 
 As an example, let's sa we have a ``wind-speed`` sensor with the configuration:
 ```toml
