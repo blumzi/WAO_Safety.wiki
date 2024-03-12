@@ -1,6 +1,7 @@
 * [Home](https://github.com/blumzi/WAO_Safety/wiki)
 * [Machines and stations](hardware)
 * [The software](software)
+* [Theory of operation](theory)
 * [Configuration](configuration)
 * [Queries](queries)
   * [Operational](queries#operational-queries)
