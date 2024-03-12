@@ -10,6 +10,8 @@ Please keep it clean and (if possible) adequately commented.
 
 In order to make the service aware of any changes to the configuration it needs to be [restarted](software#restart).
 
+## What can (or should) be configured
+
 
 ## The current configuration
 
