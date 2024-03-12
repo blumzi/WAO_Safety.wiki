@@ -44,6 +44,16 @@ The sensor:
 * Requires 5 readings to decide if it is safe
 * Has a minimal value of 0 (by default) and a maximal value of 40 (by configuration)
 * It gets the data from the ``wind_speed`` datum ``davis`` weather station
-# Decision time
+* It has a settling period of 800 seconds (15 minutes).
+* A reading is taken from the station every 30 seconds (from the ``davis`` station configuration)
+
+Let's assume the sensor has been safe for a while, i.e. all the latest 5 readings were less than 40 km/h.<br>
+The wind picks up and stays above 40 km/h for a while.  A few readings will be ``unsafe`` so the sensor will be ``unsafe``<br>
+In order for the sensor to become ``safe`` again:
+* 5 consecutive readings need to be ``safe`` to start the settling period
+* At least 15 minutes need to pass during which the wind stays below 40 km/h.  If at most one reading is above that, the sensor will become ``unsafe`` and the whole cycle will be reinitiated.
+* To summarize, the sensor will only return to ``safe`` after a period of ``2.5 + 15 = 17.5`` minutes of ``safe`` readings.
+
+# When are decisions made
 
 * Each ``sensor``'s safety value is calcullated whenever an API query that involves the ``sensor`` is received
