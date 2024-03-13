@@ -24,7 +24,7 @@ In order to make the service aware of any changes to the configuration it needs 
 * ``nreadings``, ``min``, ``max`` and ``settling`` values may be changed
 * ``settling`` may be commented out.  The respective sensor will no longer have a settling period.
 
-Example:<br>
+### Example
 Let's add a ``rain`` sensor, with the following attributes:
 * The source will be the ``rain_rate`` datum from the ``davis`` station
 * The ``rain_rate`` contains _rain-click_ counts (1count == 2mm/hour).  So we may want a ``min`` of ``0`` and a ``max`` of ``1``.  This will make the sensor ``safe`` only if there's no rain at all.
