@@ -8,7 +8,7 @@
   * [Settling periods](theory#settling)
   * [Decision time](theory#when-are-decisions-made)
 * [Configuration](configuration)
-  * [The file](configuration#the-file)
+  * [The file](configuration#the-configuration-file)
   * [Stations](configuration#stations)
   * [Sensors](configuration#sensors)
   * [Making a new sensor](configuration#example)
