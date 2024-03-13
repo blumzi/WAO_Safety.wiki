@@ -12,6 +12,36 @@ In order to make the service aware of any changes to the configuration it needs 
 
 ## What can (or should) be configured
 
+### Stations
+* New ones cannot be added to the configuration files, as software drivers need to be added for new stations.
+* An existing station can be enabled/disabled using the ``enabled = true/false`` attribute.  When a station is disabled, all the sensors using its datum will get automatically disabled
+* The ``timeout`` value may be changed
+* The ``interval`` value may be changed.  This will make the fetching of readings from the station either more or less frequent.
+
+### Sensors
+* Can be ``enabled`` or disabled.  A disabled sensor will not affect the ``is_safe`` value.
+* New sensors may be added, as long as they use a datum from an existing station.  See example below.
+* ``nreadings``, ``min``, ``max`` and ``settling`` values may be changed
+* ``settling`` may be commented out.  The respective sensor will no longer have a settling period.
+
+Example:<br>
+Let's add a ``rain`` sensor, with the following attributes:
+* The source will be the ``rain_rate`` datum from the ``davis`` station
+* The ``rain_rate`` contains rain-click counts (1 count == 2mm/hour).  So we may want a ``min`` of ``0`` and a ``max`` of ``1``.  This will make the sensor ``safe`` only if there's no rain at all
+* The ``davis`` station is read once every 30 seconds, so we may want just 2 ``unsafe`` readings to declare the sensor as ``unsafe``
+* After there was no rain for two consecutive readings we want a settlin period of 15 minutes
+
+The following configuration will do it:
+```toml
+[sensors.wind-speed]    # [km/h]
+    enabled = true
+    min = 0
+    max = 1
+    source = "davis:rain_rate"
+    nreadings = 2
+    settling = 800
+```
+Remember, the service needs to be [restarted](software#restart) to re-read the configuration file.
 
 ## The current configuration
 
