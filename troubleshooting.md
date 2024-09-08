@@ -3,7 +3,7 @@
 There are three services involved with the weather system.  They all run on **last0**.
 * The `last-safety-daemon` gathers data from the weather stations, saves the data to the database and calculates the current status.
 * The `postgresql `service maintains the database
-* The `grafana `service quieries the database and renders the various graphs
+* The `grafana `service queries the database and renders the various graphs
 
 To get the currents status of the three services use:
 
