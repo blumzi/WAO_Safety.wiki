@@ -16,3 +16,4 @@
   * [Operational](queries#operational-queries)
   * [Web interface](queries#web-interface)
   * [Graphs](queries#graphs)
+* [Troubleshooting](troubleshooting)
