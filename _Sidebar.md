@@ -17,3 +17,6 @@
   * [Web interface](queries#web-interface)
   * [Graphs](queries#graphs)
 * [Troubleshooting](troubleshooting)
+  * [Services](troubleshooting#services)
+  * [Log file](troubleshooting#log_file)
+  * [Restarting](troubleshooting#restarting)
