@@ -1,5 +1,7 @@
 # Troubleshooting
 
+## Services
+
 There are three services involved with the weather system.  They all run on **last0**.
 * The `last-safety-daemon` gathers data from the weather stations, saves the data to the database and calculates the current status.
 * The `postgresql `service maintains the database
@@ -46,6 +48,8 @@ ocs@last0:~$ systemctl status postgresql grafana-server last-safety-daemon
 
 ```
 
+## Log file
+
 The last-safety-daemon has a log file in `/var/log/last/<date>/safety-daemon.txt`
 
 Here is a sample of the contents
@@ -59,7 +63,7 @@ Here is a sample of the contents
 
 This shows that at about 09:35 on 2024-09-08 the daemon polled the five defined stations and managed getting readings from three of them.
 
-# Restarting one or more services
+## Restarting
 If any of the services is NOT **active** (e.g. the `grafana-server`) you can restart it by using:
 ```bash
 systemctl restart grafana-service
