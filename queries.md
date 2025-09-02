@@ -48,6 +48,64 @@ The response includes a list of reasons as to why it is currently not safe, in t
 * The 'wind-speed' sensor is not ready yet (thus not-safe) as only 5 (out of the required 7) readings are available
 * The 'dew-point' sensor is not safe since all its 5 readings are not within the safety range
 
+# Querying for a specific sensor (for a specific project)
+Assuming we need the `wind-speed` as configured for the `mast` project, we can use:
+```bash
+wget --no-proxy -o /dev/null -O - http://10.23.1.25:8001/mast/sensor/wind-speed | jq
+```
+and get:
+```javascript
+{
+  "api_version": "1.0",
+  "value": {
+    "project": "mast",
+    "sensor": {
+      "name": "wind-speed",
+      "station": null,
+      "safe": true,
+      "settings": {
+        "enabled": true,
+        "project": "mast",
+        "source": "davis:wind_speed",
+        "station": "davis",
+        "datum": "wind_speed",
+        "min": 0,
+        "max": 40,
+        "settling": 800,
+        "nreadings": 5
+      },
+      "readings": [
+        {
+          "value": 1.60934,
+          "time": "2025-09-02T08:15:51.324239Z"
+        },
+        {
+          "value": 1.60934,
+          "time": "2025-09-02T08:16:51.384909Z"
+        },
+        {
+          "value": 1.60934,
+          "time": "2025-09-02T08:17:51.403117Z"
+        },
+        {
+          "value": 0.0,
+          "time": "2025-09-02T08:18:51.462753Z"
+        },
+        {
+          "value": 6.43736,
+          "time": "2025-09-02T08:19:51.523149Z"
+        }
+      ],
+      "reasons_for_not_safe": null,
+      "started_settling": null,
+      "settling_delta": 800.0
+    },
+    "interval": 60
+  },
+  "errors": null,
+  "exception": null
+}
+```
 # Web interface
 The URL ``http://10.23.1.25:8001/docs`` provides an OpenAPI interface to the service.
 
