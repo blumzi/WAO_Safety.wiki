@@ -20,3 +20,5 @@
   * [Services](troubleshooting#services)
   * [Log file](troubleshooting#log_file)
   * [Restarting](troubleshooting#restarting)
+* [Developments](developments)
+  * [New weather station (ims232)][ims232]
