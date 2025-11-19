@@ -25,7 +25,18 @@ produces:
 
 ```javascript
 {
-   "safe": true
+  "value": {
+    "value": {
+      "safe": false,
+      "reasons": [
+        "sensor 'sun': elevation 35.32 [deg] is higher than the dawn (AM) elevation setting (-13.00 [deg])"
+      ]
+    },
+    "errors": null,
+    "api_version": "1.0"
+  },
+  "errors": null,
+  "api_version": "1.0"
 }
 ```
 
